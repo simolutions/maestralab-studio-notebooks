@@ -14,6 +14,9 @@ coincidono.
 
 ## Regole per un notebook nuovo
 
+- Si scrive il **sorgente** `sorgenti/<corso>/NN-<slug-del-modulo>.py` (celle separate da `# %%`,
+  vedi `ci/notebook.py`) e il notebook si ricava con `python ci/notebook.py costruisci`. Il `.ipynb`
+  non si modifica a mano: la CI controlla che coincida con il sorgente.
 - Nome: `<corso>/NN-<slug-del-modulo>.ipynb`, salvato **senza output**.
 - Ogni esercizio è una cella di codice con il tag `esercizio-N`; la sua soluzione è una cella di
   testo con il tag `soluzione-N` e un blocco ```` ```python ````.
@@ -26,5 +29,7 @@ controlli devono essere giusti e il codice deve essere quello che si aspetta il 
 
 ```bash
 pip install -r requirements-ci.txt
+python ci/notebook.py costruisci
+python ci/notebook.py controlla
 MPLBACKEND=Agg python ci/esegui.py
 ```

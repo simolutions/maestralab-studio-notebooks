@@ -21,6 +21,8 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-ci.txt
       - run: pip install -r requirements-ci.txt
+      - name: Ogni notebook coincide con il suo sorgente
+        run: python ci/notebook.py controlla
       - name: Esegue ogni notebook vuoto e risolto
         env:
           MPLBACKEND: Agg
