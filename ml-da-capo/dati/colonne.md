@@ -34,3 +34,32 @@ Borgofranco in bici: gli abbonati a fine 2026 e se hanno rinnovato l'abbonamento
 | `usa_app` | categoria | Usa l'app per sbloccare la bici (si/no) |
 | `reclami` | numero | Reclami inviati nell'ultimo anno |
 | `rinnova` | numero | 1 se ha rinnovato l'abbonamento, 0 se no (il valore da prevedere) |
+
+## stazioni.csv
+
+Borgofranco in bici: le stazioni e come vengono usate (medie del 2026).
+
+| Colonna | Tipo | Significato |
+| --- | --- | --- |
+| `stazione` | categoria | Codice della stazione (non serve al modello) |
+| `x_km` | numero | Posizione est-ovest dal municipio (km) |
+| `y_km` | numero | Posizione nord-sud dal municipio (km) |
+| `noleggi_giorno` | numero | Noleggi medi al giorno che partono dalla stazione |
+| `partenze_mattina` | numero | Quota delle partenze del giorno tra le 7 e le 10 (%) |
+| `arrivi_mattina` | numero | Quota degli arrivi del giorno tra le 7 e le 10 (%) |
+| `quota_weekend` | numero | Quota dei noleggi della settimana fatti il sabato e la domenica (%) |
+| `tipo` | categoria | Il tipo di stazione secondo il comune: non serve al clustering, serve a controllarlo alla fine |
+
+## bici.csv
+
+Borgofranco in bici: le bici della flotta con i dati dei sensori di novembre 2026 e il controllo del meccanico.
+
+| Colonna | Tipo | Significato |
+| --- | --- | --- |
+| `bici` | categoria | Codice della bici (non serve al modello) |
+| `tipo` | categoria | Muscolare o elettrica |
+| `eta_mesi` | numero | Mesi dall'entrata in servizio (mesi) |
+| `km_mese` | numero | Chilometri percorsi nel mese (km) |
+| `vibrazione` | numero | Vibrazione media del telaio misurata dal sensore (mm/s) |
+| `frenate_brusche` | numero | Frenate brusche registrate nel mese |
+| `guasta` | numero | 1 se il meccanico ha trovato un guasto al controllo successivo: non serve al modello, serve a controllarlo |
