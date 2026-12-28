@@ -1,10 +1,14 @@
-# Le versioni del runtime di Google Colab (dicembre 2026): i notebook devono girare lì.
+# Le versioni del runtime di Google Colab (googlecolab/backend-info, 24 dicembre 2026): i notebook devono girare lì.
 # Se Colab aggiorna, aggiorna anche qui e controlla che la CI resti verde.
-numpy==2.1.3
+numpy==2.4.6
 pandas==2.2.3
 scikit-learn==1.6.1
 scipy==1.16.3
 matplotlib==3.10.0
+# torch per CPU, come su Colab senza GPU (Reti neurali da zero, dal modulo 12): dall'indice di
+# PyTorch pip sceglie 2.14.1+cpu, senza le librerie CUDA
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1
 # per eseguire i notebook
 nbformat==5.10.4
 nbclient==0.10.2
