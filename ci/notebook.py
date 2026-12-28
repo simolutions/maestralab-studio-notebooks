@@ -83,7 +83,7 @@ def json_di(nb) -> str:
 
 
 def costruisci() -> None:
-    for s in sorted(SORGENTI.glob("*/[0-9][0-9]-*.py")):
+    for s in sorted(SORGENTI.glob("*/[0-9][0-9]*-*.py")):
         destinazione = notebook_di(s)
         destinazione.write_text(json_di(da_sorgente(s.read_text())))
         print(f"scritto  {destinazione.relative_to(RADICE)}")
@@ -91,13 +91,13 @@ def costruisci() -> None:
 
 def controlla() -> None:
     errori = []
-    for n in sorted(RADICE.glob("*/[0-9][0-9]-*.ipynb")):
+    for n in sorted(RADICE.glob("*/[0-9][0-9]*-*.ipynb")):
         s = sorgente_di(n)
         if not s.exists():
             errori.append(f"{n.relative_to(RADICE)}: manca il sorgente {s.relative_to(RADICE)}")
         elif n.read_text() != json_di(da_sorgente(s.read_text())):
             errori.append(f"{n.relative_to(RADICE)}: diverso dal sorgente (lancia python ci/notebook.py costruisci)")
-    for s in sorted(SORGENTI.glob("*/[0-9][0-9]-*.py")):
+    for s in sorted(SORGENTI.glob("*/[0-9][0-9]*-*.py")):
         if not notebook_di(s).exists():
             errori.append(f"{s.relative_to(RADICE)}: manca il notebook (lancia python ci/notebook.py costruisci)")
     if errori:

@@ -77,8 +77,8 @@ def risolto(nb):
 
 def controlla(percorso: Path) -> None:
     relativo = percorso.resolve().relative_to(RADICE).as_posix()
-    if not re.fullmatch(r"[a-z0-9-]+/\d{2}-[a-z0-9-]+\.ipynb", relativo):
-        raise SystemExit(f"{relativo}: il nome deve essere corso/NN-slug-del-modulo.ipynb")
+    if not re.fullmatch(r"[a-z0-9-]+/\d{2}[a-z]?-[a-z0-9-]+\.ipynb", relativo):
+        raise SystemExit(f"{relativo}: il nome deve essere corso/NN-slug-del-modulo.ipynb (NNb- per un modulo facoltativo)")
     atteso = codice_completamento(relativo)
     nb = nbformat.read(percorso, as_version=4)
     for c in nb.cells:
@@ -101,7 +101,7 @@ def controlla(percorso: Path) -> None:
 
 
 if __name__ == "__main__":
-    notebook = [Path(p) for p in sys.argv[1:]] or sorted(RADICE.glob("*/[0-9][0-9]-*.ipynb"))
+    notebook = [Path(p) for p in sys.argv[1:]] or sorted(RADICE.glob("*/[0-9][0-9]*-*.ipynb"))
     if not notebook:
         raise SystemExit("nessun notebook trovato")
     for p in notebook:
