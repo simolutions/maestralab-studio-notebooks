@@ -7,7 +7,8 @@ in fondo e, quando i controlli sono tutti giusti, un codice da scrivere nel modu
 | Cartella | Corso |
 | --- | --- |
 | [`ml-da-capo/`](ml-da-capo) | Machine Learning da capo |
-| [`reti-neurali/`](reti-neurali) | Reti neurali da zero (in preparazione) |
+| [`reti-neurali/`](reti-neurali) | Reti neurali da zero |
+| [`algebra-lineare/`](algebra-lineare) | Geometria e algebra lineare (in preparazione) |
 
 I dati stanno in `<corso>/dati/`, con il significato delle colonne in `colonne.md`. Sono dati
 inventati, generati da MaestraLab Studio con un seme fisso: i numeri dei moduli e dei notebook
